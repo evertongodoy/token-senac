@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: token-senac
+
+app:
+  jwt:
+    issuer: "jwt-rs256-service"
+    private-key-path: "keys/private_pkcs8.pem"
+    public-key-path: "keys/public.pem"
+    default-exp-minutes: 55
+    default-sub: "aluno@senac.com.br2"
+    default-scope: "acesso-aluno2"
