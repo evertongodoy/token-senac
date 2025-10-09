@@ -143,10 +143,12 @@ keytool -genkeypair -alias token-senac -keyalg RSA -storetype PKCS12 -keystore s
  - 2 - Remove cabeçalho/rodapé PEM
    * Remove o “envelope” do PEM e quebras de linha 
    * Um PEM de chave privada vem assim:
+     ```text
      -----BEGIN PRIVATE KEY-----
      MIIEvQIBADANBgkqhkiG9w0BAQEFAASC...
      ...muitas linhas base64...
      -----END PRIVATE KEY-----
+     ```
    * O método apaga as linhas BEGIN/END e todos os espaços/\n, ficando só com a string Base64 pura.
  - 3 - Decodifica o Base64 → bytes DER
    * Converte aquela string Base64 em um byte[] binário.
@@ -161,8 +163,7 @@ keytool -genkeypair -alias token-senac -keyalg RSA -storetype PKCS12 -keystore s
 
   Pronto: retornamos um PrivateKey utilizável no JJWT (.signWith(privateKey, Jwts.SIG.RS256)).
   
-    Por que precisa disso tudo?
-
+  Por que precisa disso tudo?
     Bibliotecas Java trabalham com objetos Key, não com texto PEM.
     O PEM é só um “envelope textual” (Base64 + cabeçalhos). Precisamos transformar em bytes e dizer qual formato (PKCS#8) e qual algoritmo (RSA) para o Java remontar a chave.
 
@@ -174,10 +175,12 @@ keytool -genkeypair -alias token-senac -keyalg RSA -storetype PKCS12 -keystore s
    * Se o arquivo não existir, lança erro (“Arquivo não encontrado no classpath…”).
  - 2 - Remove o “envelope” PEM e espaços/quebras de linha
    * Um PEM de pública vem assim:
+     ```text
      -----BEGIN PUBLIC KEY-----
      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...
      ... (base64 em várias linhas) ...
      -----END PUBLIC KEY-----
+     ```
    * O método remove as linhas BEGIN/END e todos os espaços/\n, ficando só com a string Base64.
  - 3 - Decodifica o Base64 → bytes DER
    * Converte a string Base64 em byte[] (binário DER) que representa a chave pública.
