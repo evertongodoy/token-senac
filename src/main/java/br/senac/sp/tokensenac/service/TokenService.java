@@ -20,28 +20,29 @@ public class TokenService {
 
     private final RsaKeyProvider rsaKeyProvider;
     private final String issuer;
-    private final int defaultExpMinutes;
-    private final String defaultSub;
-    private final String defaultScope;
+//    private final int defaultExpMinutes;
+//    private final String defaultSub;
+//    private final String defaultScope;
 
     public TokenService(RsaKeyProvider rsaKeyProvider,
-                        @Value("${app.jwt.issuer}") String issuer,
-                        @Value("${app.jwt.default-exp-minutes}") int defaultExpMinutes,
-                        @Value("${app.jwt.default-sub}") String defaultSub,
-                        @Value("${app.jwt.default-scope}") String defaultScope) {
+                        @Value("${app.jwt.issuer}") String issuer
+//                        @Value("${app.jwt.default-exp-minutes}") int defaultExpMinutes,
+//                        @Value("${app.jwt.default-sub}") String defaultSub,
+//                        @Value("${app.jwt.default-scope}") String defaultScope
+        ) {
         this.rsaKeyProvider = rsaKeyProvider;
         this.issuer = issuer;
-        this.defaultExpMinutes = defaultExpMinutes;
-        this.defaultSub = defaultSub;
-        this.defaultScope = defaultScope;
+//        this.defaultExpMinutes = defaultExpMinutes;
+//        this.defaultSub = defaultSub;
+//        this.defaultScope = defaultScope;
     }
 
     public TokenResponse generate(TokenRequest req) {
-        int expMinutes = (req.getTimeExpire() != null && req.getTimeExpire() > 0) ? req.getTimeExpire() : defaultExpMinutes;
+        int expMinutes = (req.getTimeExpire() != null && req.getTimeExpire() > 0) ? req.getTimeExpire() : /*defaultExpMinutes*/ 5;
 
-        String sub = (req.getSub() != null && !req.getSub().isBlank()) ? req.getSub() : defaultSub;
+        String sub = (req.getSub() != null && !req.getSub().isBlank()) ? req.getSub() : /*defaultSub*/ "sub@sub.com";
 
-        String scope = (req.getScope() != null && !req.getScope().isBlank()) ? req.getScope() : defaultScope;
+        String scope = (req.getScope() != null && !req.getScope().isBlank()) ? req.getScope() : /*defaultScope*/ "acesso-geral";
 
         Instant now = Instant.now();
         Instant exp = now.plus(expMinutes, ChronoUnit.MINUTES);
